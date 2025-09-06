@@ -1,0 +1,21 @@
+.role-chip {
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #fff;
+  display: inline-block;
+}
+
+
+.admin {
+  background-color: #dc3545; 
+}
+.moderator {
+  background-color: #ffc107; 
+  color: #212529; 
+}
+.user-role {
+  background-color: #198754; 
+}
+.card { border: none; border-radius: 12px; }

@@ -1,0 +1,31 @@
+<div class="container py-4">
+  <h2 class="mb-3">Users</h2>
+
+  <div class="input-group mb-4">
+    <input type="text" class="form-control" placeholder="Search by name or email..." [(ngModel)]="searchTerm">
+    <button class="btn btn-outline-secondary" (click)="searchTerm = ''">Clear</button>
+  </div>
+
+  <div class="row">
+    <div class="col-md-4 mb-4" *ngFor="let user of filteredUsers">
+      <div class="card text-center shadow-sm p-3">
+        <img [src]="user.picture || 'https://via.placeholder.com/80'" class="rounded-circle mx-auto mb-2" width="80" height="80" alt="Profile">
+        <div class="mb-2">
+          <!-- role chip with background color -->
+          <span class="badge role-chip"
+                [ngClass]="{
+                  'admin': user.role === 'admin',
+                  'moderator': user.role === 'moderator',
+                  'user-role': user.role === 'user'
+                }">
+            {{ user.role }}
+          </span>
+        </div>
+        <h5 class="card-title">{{ user.username }}</h5>
+        <p class="mb-1"><strong>Email:</strong> {{ user.email }}</p>
+        <p class="mb-1" *ngIf="user.phone"><strong>Phone:</strong> {{ user.phone }}</p>
+        <p class="mb-1" *ngIf="user.birthdate"><strong>Birthdate:</strong> {{ user.birthdate }}</p>
+      </div>
+    </div>
+  </div>
+</div>
